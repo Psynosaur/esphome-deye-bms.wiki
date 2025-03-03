@@ -14,7 +14,6 @@ Welcome to the esphome-deye-bms wiki!
 │    GPIO19 (MISO) <────── MCP2515 SO                       │
 │    GPIO18 (SCK)  ──────> MCP2515 SCK                      │
 │    GPIO17 (CS)   ──────> MCP2515 CS                       │
-│    GPIO2  (INT)  <────── MCP2515 INT                      │
 │                                                           │
 │  3.3 V or 5 V ───────────> TJA1050 VCC & MCP2515 VCC      │
 │  GND ─────────────────────> Common Ground                 │
