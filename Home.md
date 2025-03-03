@@ -53,8 +53,8 @@ Welcome to the esphome-deye-bms wiki!
                    │ VCC ──> 3.3 V or 5 V           │
                    │ GND ──> Common Ground          │
                    │                                │
-                   │ CANH ──> IN Port #2            │
-                   │ CANL ──> IN Port #1            │
+                   │ CANH ──> IN/OUT LAN Port #2    │
+                   │ CANL ──> IN/OUT LAN Port #1    │
                    └────────────────────────────────┘
 
        MCP2515 CAN to IN/OUT Port on BMS
