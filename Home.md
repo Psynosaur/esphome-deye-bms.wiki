@@ -37,8 +37,8 @@ Welcome to the esphome-deye-bms wiki!
                    └────────────────────────────────┘
 
        TJA1050 CAN to RJ45 splitter (BMS talks to Inverter and we listen in)
-         LAN Cable Pin #3 = CANH
-         LAN Cable Pin #4 = CANL
+         LAN Cable Pin #4 = CANH
+         LAN Cable Pin #5 = CANL
          (Other pins for RS485, etc. not used here)
 
 
