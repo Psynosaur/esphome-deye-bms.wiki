@@ -1,7 +1,7 @@
 Welcome to the esphome-deye-bms wiki!
 ### Connection diagram
 
-![image](https://github.com/user-attachments/assets/765e4c7e-3d64-41d0-ae17-37c7e69df20d)
+![Schematic_Deye-CAN-esphome_2025-03-08](https://github.com/user-attachments/assets/81d0e9f3-daec-4024-a4d5-04472811f0d3)
 
 
 ```objectivec
