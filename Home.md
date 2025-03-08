@@ -1,5 +1,9 @@
 Welcome to the esphome-deye-bms wiki!
 ### Connection diagram
+
+![image](https://github.com/user-attachments/assets/765e4c7e-3d64-41d0-ae17-37c7e69df20d)
+
+
 ```objectivec
 ┌───────────────────────────────────────────────────────────┐
 │                         ESP32                             │
