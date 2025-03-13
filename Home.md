@@ -12,6 +12,7 @@ Welcome to the esphome-deye-bms wiki!
 ### SN65HVD230 transciever board
   ![image](https://github.com/user-attachments/assets/f3f4f72a-d383-4e9b-b36a-9e21102f5f83)
 
+### ASCII diagram?
 ```objectivec
 ┌───────────────────────────────────────────────────────────┐
 │                         ESP32                             │
