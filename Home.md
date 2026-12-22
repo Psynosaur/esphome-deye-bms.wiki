@@ -22,7 +22,62 @@ The pinout and transceiver drawings below are general ESP32/MCP2515 wiring refer
 ### SN65HVD230 transciever board
   ![image](https://github.com/user-attachments/assets/f3f4f72a-d383-4e9b-b36a-9e21102f5f83)
 
-### ASCII diagram?
+### Wiring diagrams
+
+Mermaid versions of the pin-level ASCII wiring reference. Power is 3.3 V or 5 V depending on your modules, and all three boards share a common ground. For the battery-side cable layout and the wake path, see the [connection and wake-up guide](Connection-and-Wake-Up).
+
+#### ESP32 built-in CAN (TWAI) → TJA1050 → PCS
+
+```mermaid
+flowchart LR
+    PWR["3.3 V or 5 V supply<br/>depending on your modules"]
+    GND(("Common ground"))
+
+    subgraph ESP["ESP32"]
+        TWAI["Built-in CAN (TWAI)"]
+    end
+
+    TJA["TJA1050 transceiver<br/>for ESP32 built-in CAN"]
+    PCS["PCS LAN via RJ45 splitter<br/>BMS ↔ inverter; ESP listens in<br/>Cable pin 4 = CANH<br/>Cable pin 5 = CANL<br/>Other pins not used (RS485 etc.)"]
+
+    TWAI -- "GPIO4 (TX) → TXD" --> TJA
+    TJA -- "RXD → GPIO16 (RX)" --> TWAI
+    TJA -- "CANH → PCS LAN port 3" --> PCS
+    TJA -- "CANL → PCS LAN port 4" --> PCS
+    PWR -- "VCC" --> TJA
+    ESP --- GND
+    TJA --- GND
+```
+
+#### ESP32 SPI → MCP2515 → BMS IN/OUT
+
+```mermaid
+flowchart LR
+    PWR["3.3 V or 5 V supply<br/>depending on your modules"]
+    GND(("Common ground"))
+
+    subgraph ESP["ESP32"]
+        SPI["SPI for MCP2515"]
+    end
+
+    MCP["MCP2515 module<br/>SPI CAN controller with<br/>built-in transceiver"]
+    IO["BMS IN/OUT RJ45 port<br/>Cable pin 1 = CANL<br/>Cable pin 2 = CANH<br/>Other pins not used (DI+/DI− etc.)"]
+
+    SPI -- "GPIO23 (MOSI) → SI" --> MCP
+    MCP -- "SO → GPIO19 (MISO)" --> SPI
+    SPI -- "GPIO18 (SCK) → SCK" --> MCP
+    SPI -- "GPIO17 (CS) → CS" --> MCP
+    MCP -- "INT → GPIO2" --> SPI
+    MCP -- "CANH → IN/OUT LAN port 2" --> IO
+    MCP -- "CANL → IN/OUT LAN port 1" --> IO
+    PWR -- "VCC" --> MCP
+    ESP --- GND
+    MCP --- GND
+```
+
+<details>
+<summary>Original ASCII wiring reference</summary>
+
 ```objectivec
 ┌───────────────────────────────────────────────────────────┐
 │                         ESP32                             │
@@ -84,3 +139,5 @@ The pinout and transceiver drawings below are general ESP32/MCP2515 wiring refer
          LAN Cable Pin #2 = CANH
          (Other pins DI+/DI− etc. not used)
 ```
+
+</details>
