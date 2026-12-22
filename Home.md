@@ -49,7 +49,7 @@ flowchart LR
     TJA --- GND
 ```
 
-#### ESP32 SPI → MCP2515 → BMS IN/OUT
+#### ESP32 SPI → MCP2515 → BMS IN/OUT → InterCAN 
 
 ```mermaid
 flowchart LR
