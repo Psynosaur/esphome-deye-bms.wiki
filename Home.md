@@ -1,4 +1,14 @@
 Welcome to the esphome-deye-bms wiki!
+
+### Project documentation
+
+- [Battery support list and frame IDs](Battery-Support-List) — tested models, community reports, and the CAN IDs used on each bus.
+- [Connection and wake-up guide](Connection-and-Wake-Up) — two-bus topology, where to connect each interface, and how the wake frame works.
+
+The ESPHome YAML, README and issue tracker are in the [main repository](https://github.com/Psynosaur/esphome-deye-bms).
+
+The pinout and transceiver drawings below are general ESP32/MCP2515 wiring references. For the battery-side topology and the corrected wake path, see the [connection and wake-up guide](Connection-and-Wake-Up).
+
 ### Connection diagram
 
 ![image](https://github.com/user-attachments/assets/390ebfe9-11a5-4209-b506-f241679a1811)
